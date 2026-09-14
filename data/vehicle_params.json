@@ -1,0 +1,101 @@
+{
+  "vehicle": {
+    "mass_kg": 1875.0,
+    "frontal_area_m2": 2.31,
+    "drag_coeff": 0.29,
+    "rolling_coeff": 0.009,
+    "air_density": 1.225,
+    "gravity": 9.81,
+    "drive_efficiency": 0.92,
+    "regen_efficiency": 0.65,
+    "aux_power_kw": 1.2
+  },
+  "battery": {
+    "e_max_kwh": 1.6,
+    "soc_min": 0.20,
+    "soc_max": 0.90,
+    "soc_init": 0.60,
+    "soc_ref": 0.55,
+    "eta_charge": 0.95,
+    "eta_discharge": 0.95,
+    "p_charge_max_kw": 25.0,
+    "p_discharge_max_kw": 30.0,
+    "internal_resistance_ohm": 0.012
+  },
+  "fuel_cell": {
+    "p_min_kw": 0.0,
+    "p_max_kw": 100.0,
+    "p_high_kw": 70.0,
+    "ramp_max_kw_s": 8.0,
+    "action_step_kw": 4.0,
+    "lhv_h2_mj_per_kg": 120.0
+  },
+  "hydrogen": {
+    "h_prod_max_kg_h": 12.0,
+    "h_store_max_kg": 80.0,
+    "h_store_init_kg": 40.0,
+    "eta_electrolyzer": 0.68,
+    "price_base_usd_per_kg": 4.5,
+    "transport_distance_km": 45.0,
+    "external_avail_kg_h": 3.0
+  },
+  "emissions": {
+    "grey_kgco2_per_kgh2": 10.0,
+    "green_kgco2_per_kgh2": 0.8,
+    "grid_kgco2_per_kwh": 0.42
+  },
+  "dqn": {
+    "gamma": 0.99,
+    "lr": 0.0008,
+    "batch_size": 64,
+    "buffer_size": 20000,
+    "hidden": [64, 64],
+    "epsilon_start": 1.0,
+    "epsilon_end": 0.06,
+    "epsilon_decay": 0.94,
+    "target_update": 15,
+    "episodes": 36,
+    "stride": 2
+  },
+  "nsga2": {
+    "pop_size": 16,
+    "n_gen": 10,
+    "crossover_prob": 0.9,
+    "mutation_prob": 0.15
+  },
+  "ga": {
+    "pop_size": 36,
+    "n_gen": 24,
+    "crossover_prob": 0.85,
+    "mutation_prob": 0.12
+  },
+  "monte_carlo": {
+    "n_scenarios": 10000,
+    "success_threshold": 0.95
+  },
+  "reserve": {
+    "soc_base": 0.6,
+    "soc_reserve_k": 0.0,
+    "risk_blend_alpha": 0.5,
+    "lookahead_s": 12.0,
+    "soc_pullback": 8.0,
+    "soc_pullback_margin": 0.05,
+    "target_p_unmet_kwh": 0.005,
+    "h2_budget_rel": 1.2
+  },
+  "experiment": {
+    "seeds": [42, 101, 2024, 777, 8888],
+    "training_cycle": "WLTP",
+    "eval_cycles": ["WLTP", "NEDC", "UDDS", "US06"],
+    "renewable_levels": [0.5, 0.7, 0.8, 1.0],
+    "reserve_k_values": [0.0, 0.25, 0.5, 0.75, 1.0]
+  },
+  "reward_base_weights": {
+    "w_H": 1.0,
+    "w_E": 0.6,
+    "w_SOC": 2.5,
+    "w_D": 0.8,
+    "w_C": 0.4,
+    "w_R": 3.0
+  }
+}
