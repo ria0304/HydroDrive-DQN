@@ -1,0 +1,19 @@
+design,event,n,p_success
+Robust (chance-constrained),drought,995,0.9939698492462311
+Robust (chance-constrained),surge,756,0.9722222222222222
+Robust (chance-constrained),plant_outage,1346,0.9947994056463596
+Robust (chance-constrained),external_cut,957,0.9937304075235109
+Robust (chance-constrained),storage_derate_event,454,0.973568281938326
+Robust (chance-constrained),no_disruption,6224,0.9991966580976864
+Nominal (resilience penalty),drought,995,0.49748743718592964
+Nominal (resilience penalty),surge,756,0.17328042328042328
+Nominal (resilience penalty),plant_outage,1346,0.5111441307578009
+Nominal (resilience penalty),external_cut,957,0.16091954022988506
+Nominal (resilience penalty),storage_derate_event,454,0.3568281938325991
+Nominal (resilience penalty),no_disruption,6224,0.6672557840616966
+Nominal (cost only),drought,995,0.4814070351758794
+Nominal (cost only),surge,756,0.164021164021164
+Nominal (cost only),plant_outage,1346,0.4970282317979198
+Nominal (cost only),external_cut,957,0.14420062695924765
+Nominal (cost only),storage_derate_event,454,0.3392070484581498
+Nominal (cost only),no_disruption,6224,0.6441195372750642

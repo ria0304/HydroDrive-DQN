@@ -1,0 +1,21 @@
+name,seed,fc_ramp_violations,power_balance_errors,soc_violations
+Standard DQN,42,0,0,0
+DQN + H2,42,0,0,0
+DQN + H2 + Renewables,42,0,0,0
+Adaptive DQN,42,0,0,0
+Standard DQN,101,0,0,0
+DQN + H2,101,0,0,0
+DQN + H2 + Renewables,101,0,0,0
+Adaptive DQN,101,0,0,0
+Standard DQN,2024,0,0,0
+DQN + H2,2024,0,0,0
+DQN + H2 + Renewables,2024,0,0,0
+Adaptive DQN,2024,0,0,0
+Standard DQN,777,0,0,0
+DQN + H2,777,0,0,0
+DQN + H2 + Renewables,777,0,0,0
+Adaptive DQN,777,0,0,0
+Standard DQN,8888,0,0,0
+DQN + H2,8888,0,0,0
+DQN + H2 + Renewables,8888,0,0,0
+Adaptive DQN,8888,0,0,0

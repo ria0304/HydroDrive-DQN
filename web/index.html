@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Adaptive FCEV-Hydrogen Co-Optimization</title>
+  <style>
+    :root {
+      --bg: #0f1720;
+      --panel: #17212b;
+      --text: #e8eef4;
+      --muted: #9aa8b5;
+      --accent: #3dd6c6;
+      --orange: #f0a05a;
+      --line: #243140;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      padding: 28px 32px 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    header h1 { margin: 0 0 8px; font-size: 22px; }
+    header p { margin: 0; color: var(--muted); max-width: 920px; line-height: 1.45; }
+    .pipe {
+      margin-top: 12px;
+      font-family: ui-monospace, monospace;
+      color: var(--accent);
+      font-size: 13px;
+    }
+    main { padding: 20px 32px 48px; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 18px 0 24px; }
+    .kpi {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .kpi .l { color: var(--muted); font-size: 12px; }
+    .kpi .v { font-size: 20px; margin-top: 6px; color: var(--accent); }
+    h2 { font-size: 16px; margin: 28px 0 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .card img { width: 100%; border-radius: 6px; display: block; }
+    .card figcaption { color: var(--muted); font-size: 12px; padding: 8px 4px 2px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: left; }
+    th { color: var(--muted); font-weight: 600; }
+    .ok { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Adaptive vehicle-hydrogen co-optimization</h1>
+    <p>
+      Resilience-aware NSGA-II, adaptive reward/context, hydrogen-aware DQN,
+      hydrogen supply-chain GA, and Monte Carlo uncertainty feedback.
+      The novelty is the adaptive coupling, not the individual algorithms.
+    </p>
+    <div class="pipe">NSGA-II -&gt; adaptive reward/context -&gt; hydrogen-aware DQN -&gt; supply-chain GA -&gt; Monte Carlo feedback</div>
+  </header>
+  <main>
+    <div class="kpis" id="kpis"></div>
+    <h2>Overall performance</h2>
+    <div class="card"><table id="perf"><thead></thead><tbody></tbody></table></div>
+    <h2>Figures</h2>
+    <div class="grid" id="figs"></div>
+  </main>
+  <script>
+    const figs = [
+      ["fig1_architecture.png", "Figure 1 Proposed architecture"],
+      ["fig2_dqn_training.png", "Figure 2 DQN training convergence"],
+      ["fig3_power_split.png", "Figure 3 Fuel-cell vs battery power"],
+      ["fig4_soc.png", "Figure 4 SOC trajectory"],
+      ["fig5_h2_comparison.png", "Figure 5 Hydrogen consumption comparison"],
+      ["fig6_adaptive_vs_std.png", "Figure 6 Adaptive DQN vs standard DQN"],
+      ["fig7_pareto.png", "Figure 7 NSGA-II Pareto front"],
+      ["fig8_tradeoff.png", "Figure 8 Cost-CO2-resilience trade-off"],
+      ["fig9_ga_supply.png", "Figure 9 GA supply-chain configuration"],
+      ["fig10_monte_carlo.png", "Figure 10 Monte Carlo demand-satisfaction"],
+      ["fig11_framework.png", "Figure 11 MILP vs conventional vs proposed"]
+    ];
+    document.getElementById("figs").innerHTML = figs.map(([f, c]) =>
+      `<figure class="card"><img src="/figures/${f}" alt="${c}" /><figcaption>${c}</figcaption></figure>`
+    ).join("");
+
+    fetch("/api/summary").then(r => r.json()).then(s => {
+      const k = [
+        ["P(demand >= 95%)", ((s.p_success_resilience || 0) * 100).toFixed(1) + "%"],
+        ["Without resilience", ((s.p_success_no_resilience || 0) * 100).toFixed(1) + "%"],
+        ["Pareto size", s.pareto_size],
+        ["Cycle", s.cycle],
+        ["Runtime", (s.elapsed_s || 0).toFixed(1) + " s"]
+      ];
+      document.getElementById("kpis").innerHTML = k.map(([l, v]) =>
+        `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div></div>`
+      ).join("");
+    }).catch(() => {});
+
+    fetch("/api/performance").then(r => r.json()).then(rows => {
+      if (!rows.length) return;
+      const keys = ["name", "h2_kg", "cost_usd", "co2_kg", "energy_loss_kwh", "risk", "degradation", "final_soc"];
+      const thead = "<tr>" + keys.map(k => `<th>${k}</th>`).join("") + "</tr>";
+      const body = rows.map(r => "<tr>" + keys.map(k => {
+        let v = r[k];
+        if (k !== "name" && v !== undefined && v !== "") v = Number(v).toFixed(4);
+        return `<td>${v}</td>`;
+      }).join("") + "</tr>").join("");
+      document.querySelector("#perf thead").innerHTML = thead;
+      document.querySelector("#perf tbody").innerHTML = body;
+    }).catch(() => {});
+  </script>
+</body>
+</html>
