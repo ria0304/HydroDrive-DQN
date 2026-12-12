@@ -1,6 +1,7 @@
 <div align="center">
 
 [![GitHub](https://img.shields.io/badge/GitHub-HydroDrive--DQN-black?style=flat-square&logo=github)](https://github.com/ria0304/HydroDrive-DQN)
+[![MARC 2027](https://img.shields.io/badge/Accepted-MARC%202027-brightgreen?style=flat-square)](https://marc2027.srhu.edu.in/)
 <img src="https://img.shields.io/badge/NumPy-Vectorized%20RL-blue?style=flat-square&logo=numpy" />
 <img src="https://img.shields.io/badge/Algorithms-DQN%20%7C%20NSGA--II%20%7C%20GA-purple?style=flat-square" />
 <img src="https://img.shields.io/badge/Validation-Monte%20Carlo-orange?style=flat-square" />
@@ -13,6 +14,20 @@
 A resilience-aware pipeline that couples fuel-cell EV energy management with hydrogen infrastructure planning — NSGA-II sets system priorities, an adaptive DQN drives the vehicle, a genetic algorithm sizes the supply chain, and Monte Carlo simulation stress-tests the whole thing against demand and renewable uncertainty.
 
 </div>
+
+---
+
+## Publication
+
+This repository accompanies the paper:
+
+> **HydroDrive-DQN: A Deep Reinforcement Learning Framework for Co-Optimizing Fuel-Cell Electric Vehicle Energy Management and Resilient Hydrogen Supply Chains**
+> Ria S, Mitakshi Sinha, Vansh Agrawal, Chirag Joshi
+> Department of Computer Science and Data Science, Manipal University Jaipur, Jaipur, India
+
+**Accepted at [MARC 2027](https://marc2027.srhu.edu.in/)** · SRHU University, Dehradun · 21–22 January 2027 · Paper ID 280
+
+See [Citation](#citation) for how to cite this work.
 
 ---
 
@@ -201,6 +216,7 @@ HydroDrive-DQN/
 ├── models/                          # Trained DQN checkpoints (.npz), multi-seed / multi-k
 ├── figures/                          # Generated fig1–fig17 (PNG + PDF) + all_figures.pdf
 ├── results/                          # Generated CSVs (created on first run)
+├── CITATION.cff                      # Citation metadata
 ├── requirements.txt
 └── run.sh                            # Trains the model, writes CSVs and figures
 ```
@@ -318,3 +334,19 @@ See `docs/REVISION_NOTES.md` for the mapping from each reviewer comment to code,
 | PyTorch/JAX DQN backend | GPU acceleration for larger state/action spaces |
 | Multi-vehicle fleet coordination | Extend single-vehicle EMS to fleet-level hydrogen allocation |
 | Deployable API | Wrap `rerun_opt.py` behind an endpoint for on-demand re-optimization |
+
+---
+
+## Citation
+
+If you use this work, please cite:
+
+```bibtex
+@inproceedings{s2027hydrodrive,
+  author    = {Ria S ,Mitakshi Sinha ,Vansh Agrawal ,Chirag Joshi},
+  title     = {{HydroDrive-DQN}: A Deep Reinforcement Learning Framework for Co-Optimizing Fuel-Cell Electric Vehicle Energy Management and Resilient Hydrogen Supply Chains},
+  booktitle = {MARC 2027, SRHU University, Dehradun, India},
+  year      = {2027},
+  note      = {Accepted, to appear. Paper ID 280}
+}
+```
