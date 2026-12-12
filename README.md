@@ -342,11 +342,12 @@ See `docs/REVISION_NOTES.md` for the mapping from each reviewer comment to code,
 If you use this work, please cite:
 
 ```bibtex
-@inproceedings{s2027hydrodrive,
-  author    = {Ria S ,Mitakshi Sinha ,Vansh Agrawal ,Chirag Joshi},
-  title     = {{HydroDrive-DQN}: A Deep Reinforcement Learning Framework for Co-Optimizing Fuel-Cell Electric Vehicle Energy Management and Resilient Hydrogen Supply Chains},
-  booktitle = {MARC 2027, SRHU University, Dehradun, India},
+@inproceedings{ria2027hydrodrive,
+  title     = {HydroDrive-DQN: A Deep Reinforcement Learning Framework for Co-Optimizing Fuel-Cell Electric Vehicle Energy Management and Resilient Hydrogen Supply Chains},
+  author    = {Ria S and Mitakshi Sinha and Vansh Agrawal and Chirag Joshi},
+  booktitle = {Proceedings of MARC 2027, SRHU University, Dehradun, India},
+  publisher = {Springer},
   year      = {2027},
-  note      = {Accepted, to appear. Paper ID 280}
+  note      = {Accepted; to appear}
 }
 ```
